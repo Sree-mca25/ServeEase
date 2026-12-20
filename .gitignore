@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+.neon
+*.log
+.DS_Store
+Thumbs.db
+backend/prisma/*.db
+.neon

@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "ServeEase API",
+    "description": "Postman-compatible API collection for ServeEase local service booking platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "providerId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"testcust@serveease.example\",\n  \"phone\": \"+91 98450 99999\",\n  \"password\": \"Password@123\",\n  \"confirmPassword\": \"Password@123\",\n  \"role\": \"CUSTOMER\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"ananya@serveease.example\",\n  \"password\": \"Customer@12345\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Catalog & Providers",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "List Services", "request": { "method": "GET", "url": "{{baseUrl}}/services?page=1&limit=10" } },
+        { "name": "List Approved Providers", "request": { "method": "GET", "url": "{{baseUrl}}/providers?category=electrical&area=Indiranagar&page=1" } },
+        { "name": "Provider Availability", "request": { "method": "GET", "url": "{{baseUrl}}/providers/{{providerId}}/availability" } }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"serviceId\": \"SERVICE_ID\",\n  \"slotId\": \"SLOT_ID\",\n  \"address\": \"42, 12th Main, Indiranagar, Bengaluru\",\n  \"notes\": \"Gate code 1234\"\n}" },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        { "name": "List My Bookings", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/bookings" } },
+        { "name": "Accept Booking (Provider)", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/bookings/{{bookingId}}/accept" } },
+        { "name": "Reject Booking (Provider)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{ \"reason\": \"Unavailable\" }" }, "url": "{{baseUrl}}/bookings/{{bookingId}}/reject" } },
+        { "name": "Update Status (Provider)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{ \"status\": \"IN_PROGRESS\" }" }, "url": "{{baseUrl}}/bookings/{{bookingId}}/status" } },
+        { "name": "Cancel Booking (Customer)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{ \"reason\": \"Schedule changed\" }" }, "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel" } },
+        { "name": "Submit Review (Customer)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{ \"rating\": 5, \"comment\": \"Excellent and punctual service.\" }" }, "url": "{{baseUrl}}/bookings/{{bookingId}}/review" } }
+      ]
+    },
+    {
+      "name": "Notifications & Contact",
+      "item": [
+        { "name": "Get Notifications", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications" } },
+        {
+          "name": "Submit Contact Message",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Priya\",\n  \"email\": \"priya@example.com\",\n  \"topic\": \"A booking\",\n  \"message\": \"Need help updating my visit address.\"\n}" },
+            "url": "{{baseUrl}}/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Admin Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/dashboard" } },
+        { "name": "List Users", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/users" } },
+        { "name": "List Providers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/providers" } },
+        { "name": "Approve Provider", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{ \"approvalStatus\": \"APPROVED\" }" }, "url": "{{baseUrl}}/admin/providers/{{providerId}}" } },
+        { "name": "List All Bookings", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/bookings" } }
+      ]
+    }
+  ]
+}
