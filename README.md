@@ -49,18 +49,6 @@ npm run dev:backend   # http://localhost:5000
 npm run dev:frontend  # http://localhost:5173
 ```
 
-## Development Seed Accounts (DEV ONLY — change before production!)
-
-| Role | Email | Password |
-| --- | --- | --- |
-| **Admin** | `admin@serveease.example` | `Admin@12345` |
-| **Customer** | `ananya@serveease.example` | `Customer@12345` |
-| **Customer** | `karthik@serveease.example` | `Customer@12345` |
-| **Provider (Approved)** | `arjun@serveease.example` | `Provider@12345` |
-| **Provider (Approved)** | `vikram@serveease.example` | `Provider@12345` |
-| **Provider (Approved)** | `priya@serveease.example` | `Provider@12345` |
-| **Provider (Pending)** | `rohan@serveease.example` | `Provider@12345` |
-
 ## Testing
 
 ```bash
